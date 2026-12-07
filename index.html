@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Film AI - Ultimate V35</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>استودیو فیلم AI <span>نسخه ۳۵ نهایی</span></h1>
+        </header>
+
+        <main>
+            <!-- بخش ۱: مدیریت شخصیت -->
+            <section class="card" id="character-section">
+                <h2>👤 شخصیت و کمد لباس</h2>
+                <div class="toggle-container">
+                    <span>حالت پوشش:</span>
+                    <label class="switch">
+                        <input type="checkbox" id="modesty-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span id="modesty-status">محجبه</span>
+                </div>
+                <div class="control-group">
+                    <select id="clothing-select">
+                        <option value="">انتخاب لباس...</option>
+                    </select>
+                    <input type="text" id="new-clothing-desc" placeholder="توضیح لباس جدید (مثلاً: پیراهن ابریشمی سبز)">
+                    <button onclick="app.addClothing()">➕ افزودن به کمد</button>
+                </div>
+            </section>
+
+            <!-- بخش ۲: مدیریت مکان -->
+            <section class="card" id="environment-section">
+                <h2>🌍 محیط و لوکیشن</h2>
+                <input type="file" id="env-upload" accept="image/*">
+                <div class="preset-grid">
+                    <button onclick="app.setEnv('living-room')">اتاق نشیمن</button>
+                    <button onclick="app.setEnv('street')">خیابان</button>
+                    <button onclick="app.setEnv('garden')">باغ</button>
+                </div>
+            </section>
+
+            <!-- بخش ۳: مرجع تصویر -->
+            <section class="card" id="reference-section">
+                <h2>🖼️ مرجع فریم (Start Frame)</h2>
+                <input type="file" id="ref-upload" accept="image/*">
+                <p class="hint">تصویری که ویدئو از آن شروع می‌شود را انتخاب کنید.</p>
+            </section>
+
+            <!-- بخش ۴: موتور تولید ویدئو -->
+            <section class="card primary-action" id="generator-section">
+                <h2>🎬 تولید ویدئو سینمایی</h2>
+                <textarea id="prompt-input" placeholder="مثلاً: کاراکتر روی تخت نشسته و خمیازه می‌کشد..."></textarea>
+                <button id="generate-btn" onclick="app.generate()">🚀 شروع رندرینگ سینمایی</button>
+                <div id="status-log">آماده برای دستور شما...</div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js")
+            .catch((error) => console.error("Service Worker registration failed:", error));
+        });
+      }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
